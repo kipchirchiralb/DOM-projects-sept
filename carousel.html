@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carousel</title>
+    <style>
+      img {
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+      }
+      .slide {
+        display: none;
+        text-align: center;
+      }
+      .fade-in {
+        display: block;
+        animation: fadeIn 2s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hero Carousel / Sliding Gallery</h1>
+    <button id="next-slide-btn">Next Slide</button>
+    <section class="carousel">
+      <div class="slides-container"></div>
+    </section>
+
+    <script>
+      const images = [
+        {
+          url: "pic (1).jpg",
+          description: "Eldohub Academy  robotics project",
+        },
+        { url: "pic (2).jpg", description: "LEarners group work demo" },
+        { url: "pic (3).jpg", description: "Eldohub Academy building a robot" },
+        { url: "pic (4).jpg", description: "Eldohub Academy learners" },
+        { url: "pic (5).jpg", description: "Eldohub Academy learner coding" },
+        { url: "pic (6).jpg", description: "Eldohub Academy learner coding" },
+        { url: "pic (7).jpg", description: "Eldohub Academy learner coding" },
+      ];
+      const slidesContainer = document.querySelector(".slides-container");
+      let currentIndex = 0;
+      for (let i = 0; i < images.length; i++) {
+        const imgElement = document.createElement("div");
+        imgElement.innerHTML = `
+            <img src="${images[i].url}" alt="${images[i].description}" />
+            <h2>${images[i].description}</h2>
+            `;
+        imgElement.classList.add("slide");
+        if (i == 0) {
+          imgElement.classList.add("fade-in");
+        }
+        slidesContainer.appendChild(imgElement);
+      }
+
+      function nextSlide(currentIndex) {
+        const allSlides = document.querySelectorAll(".slide");
+        allSlides[currentIndex].classList.remove("fade-in");
+        currentIndex = (currentIndex + 1) % allSlides.length;
+        allSlides[currentIndex].classList.add("fade-in");
+      }
+
+      nextSlide(currentIndex);
+      setInterval(() => {
+        nextSlide(currentIndex);
+        currentIndex = (currentIndex + 1) % images.length;
+      }, 4000);
+
+      document
+        .getElementById("next-slide-btn")
+        .addEventListener("click", () => {
+          nextSlide(currentIndex);
+          currentIndex = (currentIndex + 1) % images.length;
+        });
+    </script>
+  </body>
+</html>
